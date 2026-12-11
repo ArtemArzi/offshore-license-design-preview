@@ -1,11 +1,15 @@
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 
 function selectTask(selectedTab) {
+  if (selectedTab.getAttribute('aria-selected') === 'true') return;
+
   for (const tab of tabs) {
     const active = tab === selectedTab;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
     tab.setAttribute('aria-selected', String(active));
     tab.tabIndex = active ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    panel.hidden = !active;
+    panel.classList.toggle('is-switching', active);
   }
 }
 
@@ -25,6 +29,44 @@ for (const [index, tab] of tabs.entries()) {
     selectTask(next);
     next.focus();
   });
+}
+
+function selectTaskPanel(panel) {
+  selectTask(document.getElementById(panel.getAttribute('aria-labelledby')));
+}
+
+for (const link of document.querySelectorAll('[data-task]')) {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    const panel = document.getElementById(link.hash.slice(1));
+    selectTaskPanel(panel);
+    panel.focus({ preventScroll: true });
+  });
+}
+
+function restoreTaskFromHash() {
+  const panel = document.getElementById(location.hash.slice(1));
+  if (panel?.getAttribute('role') !== 'tabpanel' || !panel.hidden) return;
+
+  selectTaskPanel(panel);
+  panel.scrollIntoView();
+}
+
+window.addEventListener('hashchange', restoreTaskFromHash);
+restoreTaskFromHash();
+
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+
+      entry.target.classList.add('is-in-view');
+      reveal.unobserve(entry.target);
+    }
+  }, { threshold: .18 });
+
+  for (const element of document.querySelectorAll('[data-reveal]')) reveal.observe(element);
 }
 
 const menu = document.querySelector('.mobile-nav');

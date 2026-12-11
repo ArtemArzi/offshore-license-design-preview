@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Offshore License | Corporate services for international businesses</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script src="assets/site.js?v=2" defer></script>
   <style>.public-preview-note{background:#e4e0d7;color:#202923;text-align:center;padding:.24rem 1rem;font-size:.75rem;font-weight:700;letter-spacing:.025em}</style>
 </head>
 <body>
@@ -113,27 +113,82 @@
       </div>
     </section>
 
-    <section id="approach" class="frame chapter" aria-labelledby="approach-title">
-      <h2 id="approach-title">How we work</h2>
-      <ol class="steps">
-        <li><h3>Understand your plans</h3><p>Tell us what the business will do and where you intend to operate.</p></li>
-        <li><h3>Discuss the options</h3><p>Look at practical considerations and the questions to resolve.</p></li>
-        <li><h3>Decide what to prepare</h3><p>Agree on the information needed for the next conversation.</p></li>
-      </ol>
+    <section class="frame chapter scenarios" aria-labelledby="scenarios-title">
+      <div class="scenario-intro" data-reveal>
+        <h2 id="scenarios-title">Where are you starting from?</h2>
+        <p>Find the situation closest to yours and see what to bring to the first discussion.</p>
+      </div>
+      <ul class="scenario-list" role="list" data-reveal>
+        <li>
+          <a href="#company" data-task>
+            <h3>Open a business in a new market</h3>
+            <p>If a company is already in place, describe its role in the expansion.</p>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="#fund" data-task>
+            <h3>Hold assets or pool investment</h3>
+            <p>Outline which assets you plan to hold and whether outside investors will take part.</p>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="#license" data-task>
+            <h3>Launch an iGaming or digital asset business</h3>
+            <p>Describe what customers will do on your platform and where you plan to offer it.</p>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="#banking" data-task>
+            <h3>Prepare for a bank account application</h3>
+            <p>Outline who will pay you, who you’ll pay and how often.</p>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="approach" class="chapter approach" aria-labelledby="approach-title">
+      <div class="frame approach-layout">
+        <img class="approach-photo" src="assets/images/advisory-materials.webp" width="1500" height="1000" alt="Hands arranging papers and folders on a worktable" loading="lazy" decoding="async" data-reveal>
+        <div class="approach-copy" data-reveal>
+          <h2 id="approach-title">Start with the facts</h2>
+          <ol class="steps">
+            <li><h3>Describe what you’re planning</h3><p>A short brief can cover your activity, the markets involved and what’s already in place.</p></li>
+            <li><h3>Identify the decisions ahead</h3><p>Discuss which options to compare and what still needs checking for your project.</p></li>
+            <li><h3>Agree what to prepare next</h3><p>Use the discussion to identify which information or documents will help with the next step.</p></li>
+          </ol>
+        </div>
+      </div>
     </section>
 
     <section id="insights" class="insights" aria-labelledby="insights-title">
       <div class="frame chapter insights-layout">
-        <h2 id="insights-title">Insights</h2>
-        <div class="reading-list">
-          <details><summary>Before choosing a jurisdiction <span aria-hidden="true">↓</span></summary><p>Outline where you will operate, who your customers are and what activities the business will carry out.</p></details>
-          <details><summary>Preparing for a banking conversation <span aria-hidden="true">↓</span></summary><p>Outline what the business does, who owns it and how it expects to send and receive payments.</p></details>
+        <h2 id="insights-title" data-reveal>Questions to consider early</h2>
+        <div class="reading-list" data-reveal>
+          <details>
+            <summary>What should I compare across jurisdictions? <span aria-hidden="true">↓</span></summary>
+            <p>List where the business will operate, where its customers are and how it will be managed. Then note which local requirements and ongoing obligations you need to verify for each option.</p>
+          </details>
+          <details>
+            <summary>What if the company also needs banking or licensing? <span aria-hidden="true">↓</span></summary>
+            <p>Include both needs in the same brief. State when you expect to start trading and which approvals or payment arrangements the launch depends on.</p>
+          </details>
+          <details>
+            <summary>What should go into a banking brief? <span aria-hidden="true">↓</span></summary>
+            <p>Note whether the account is personal or corporate, what it will be used for, and where payments are expected to come from and go. List the currencies you expect to use.</p>
+          </details>
         </div>
       </div>
     </section>
 
     <section id="contact" class="frame chapter contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Discuss your project</h2>
+      <div class="contact-intro">
+        <h2 id="contact-title">Discuss your project</h2>
+        <p>In a few sentences, describe what you’re setting up, where you expect to operate and any deadline you’re working towards.</p>
+      </div>
       <form aria-describedby="preview-note">
         <label>What can we help with?
           <select id="topic" required>
@@ -150,6 +205,12 @@
     </section>
   </main>
 
-  <footer class="frame footer"><a class="wordmark" href="index.html">Offshore License</a><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+  <footer class="frame footer">
+    <a class="wordmark" href="index.html">Offshore License</a>
+    <div class="footer-links">
+      <a href="horizon/index.html">Compare the Horizon concept <span aria-hidden="true">↗</span></a>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
 </body>
 </html>

@@ -18,7 +18,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body, h1, h2, h3, p, ol { margin: 0; }
+body, h1, h2, h3, p, ol, ul { margin: 0; }
 a { color: inherit; }
 button, select, textarea { font: inherit; }
 button, summary { cursor: pointer; }
@@ -117,17 +117,69 @@ h2 { font-size: clamp(2.55rem, 4.55vw, 4.75rem); }
 .task-detail > a { display: inline-block; margin-top: .8rem; text-underline-offset: .25em; }
 
 .chapter { padding-block: clamp(3.65rem, 7.6vw, 7rem); }
-.steps { list-style: none; padding: 0; margin-top: clamp(1.6rem, 4vw, 3.8rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3.7vw, 4rem); }
-.steps li { padding-top: 1rem; border-top: 1px solid var(--line); }
-.steps h3 { font-size: clamp(1.28rem, 2.04vw, 2.1rem); letter-spacing: -.04em; }
-.steps p { max-width: 31ch; margin-top: .65rem; }
-.insights { background: var(--stone); }
+.scenarios {
+  display: grid;
+  grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr);
+  gap: clamp(1.5rem, 6.5vw, 7rem);
+}
+.scenario-intro h2 { max-width: 11ch; }
+.scenario-intro p, .contact-intro p { max-width: 34ch; margin-top: 1rem; color: var(--sage); }
+.scenario-list { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.scenario-list li { border-bottom: 1px solid var(--line); }
+.scenario-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title arrow' 'description arrow';
+  align-items: center;
+  gap: .35rem 1rem;
+  padding: clamp(.85rem, 1.5vw, 1.45rem) clamp(.55rem, 1.15vw, 1.15rem);
+  text-decoration: none;
+}
+.scenario-list a:hover, .scenario-list a:focus-visible { background: var(--stone); }
+.scenario-list h3 {
+  grid-area: title;
+  font-size: clamp(1.15rem, 2.15vw, 2rem);
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+.scenario-list p { grid-area: description; color: var(--sage); }
+.scenario-list span { grid-area: arrow; font-size: 1.45rem; }
+
+.approach { background: var(--stone); }
+.approach-layout { display: grid; grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr); align-items: center; }
+.approach-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: clamp(0rem, 3.6vw, 4rem);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  background: var(--line);
+}
+.approach-copy {
+  position: relative;
+  margin-inline-start: clamp(-2.5rem, -2.5vw, -1rem);
+  margin-top: clamp(0rem, 3.6vw, 4rem);
+  padding: clamp(1.6rem, 4.2vw, 4.5rem);
+  background: #d8dbca;
+}
+.approach-copy h2 { max-width: 11ch; }
+.steps { padding-inline-start: 1.45rem; margin-top: clamp(1.2rem, 2.8vw, 2.5rem); }
+.steps li { padding: .8rem 0 .85rem .5rem; border-top: 1px solid var(--line); }
+.steps li::marker { color: var(--sage); font-size: .9rem; font-weight: 700; }
+.steps h3 { font-size: clamp(1.2rem, 1.65vw, 1.63rem); letter-spacing: -.04em; line-height: 1.16; }
+.steps p { max-width: 44ch; margin-top: .4rem; }
 .insights-layout, .contact { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(1.5rem, 7vw, 8rem); }
+.insights h2 { max-width: 12ch; }
+.reading-list { border-top: 1px solid var(--line); }
 .reading-list details { border-bottom: 1px solid var(--line); }
 .reading-list summary { min-height: 3.5rem; padding-block: .75rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; font-size: clamp(1.05rem, 1.55vw, 1.45rem); font-weight: 700; }
+.reading-list summary span { color: var(--sage); }
 .reading-list details[open] span { transform: rotate(180deg); }
-.reading-list p { padding-bottom: .9rem; max-width: 46ch; }
+.reading-list p { padding-bottom: .9rem; max-width: 53ch; color: var(--sage); }
 
+.contact { border-top: 1px solid var(--line); }
 .contact form { display: grid; gap: .95rem; align-content: start; }
 .contact label { display: grid; gap: .35rem; font-size: .95rem; font-weight: 650; }
 .contact select, .contact textarea { width: 100%; min-height: 3rem; padding: .65rem; border: 1px solid var(--sage); border-radius: 0; background: var(--paper); color: inherit; }
@@ -138,7 +190,20 @@ h2 { font-size: clamp(2.55rem, 4.55vw, 4.75rem); }
 .action:disabled { cursor: default; opacity: .65; }
 .form-actions p, .form-status { font-size: .87rem; color: var(--sage); }
 .footer { min-height: 5.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--sage); }
-.footer > a:last-child { text-underline-offset: .25em; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.footer-links a { text-underline-offset: .25em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .task-panel.is-switching .task-photo { animation: arrive .42s ease-out; }
+  [data-reveal].is-in-view { animation: arrive .7s cubic-bezier(.2, .7, .3, 1); }
+  .scenario-list a { transition: background-color .18s ease-out; }
+  .scenario-list span, .reading-list summary span { transition: transform .22s ease-out; }
+  .scenario-list a:hover span, .scenario-list a:focus-visible span { transform: translate(2px, -2px); }
+  @keyframes arrive {
+    from { opacity: .68; transform: translateY(.9rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
 
 @media (max-width: 860px) {
   .masthead { min-height: 4.4rem; }
@@ -156,6 +221,12 @@ h2 { font-size: clamp(2.55rem, 4.55vw, 4.75rem); }
   .task-panel h2 { max-width: 11ch; }
 }
 
+@media (max-width: 700px) {
+  .scenarios, .approach-layout, .insights-layout, .contact { grid-template-columns: minmax(0, 1fr); }
+  .approach-photo { margin-bottom: 0; aspect-ratio: 3 / 2; }
+  .approach-copy { margin: -.7rem .65rem 0; }
+}
+
 @media (max-width: 560px) {
   .hero { min-height: 19.5rem; padding-bottom: 9rem; }
   .hero-copy { padding-top: 2.8rem; }
@@ -164,8 +235,7 @@ h2 { font-size: clamp(2.55rem, 4.55vw, 4.75rem); }
   .hero-lines { height: 7.5rem; }
   .light-connection { height: 3.55rem; }
   .task-tabs button { min-height: 4.35rem; }
-  .task-panel, .steps, .insights-layout, .contact { grid-template-columns: 1fr; }
-  .task-panel { grid-template-areas: 'headline' 'visual' 'copy'; }
+  .task-panel { grid-template-columns: 1fr; grid-template-areas: 'headline' 'visual' 'copy'; }
   .task-panel h2 { max-width: 11ch; }
   .task-photo { aspect-ratio: 1.75; }
   .stage-lines { opacity: .35; }
